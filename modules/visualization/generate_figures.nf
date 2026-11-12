@@ -291,7 +291,7 @@ if qc_rows:
 
         fig, ax = plt.subplots(
             figsize=(
-                max(6, len(labels) * 0.6),
+                min(18, max(6, len(labels) * 0.02)),
                 4.5
             )
         )
@@ -301,12 +301,14 @@ if qc_rows:
             lengths
         )
 
-        ax.set_xticks(
-            range(len(labels))
-        )
+        tick_positions = list(range(
+            0, len(labels), max(1, (len(labels) + 29) // 30)
+        ))
+
+        ax.set_xticks(tick_positions)
 
         ax.set_xticklabels(
-            labels,
+            [labels[i] for i in tick_positions],
             rotation=45,
             ha="right",
             fontsize=8
@@ -419,7 +421,7 @@ if qc_rows:
 
         fig, ax = plt.subplots(
             figsize=(
-                max(6, len(nlabels) * 0.6),
+                min(18, max(6, len(nlabels) * 0.02)),
                 4.5
             )
         )
@@ -429,12 +431,14 @@ if qc_rows:
             nfracs
         )
 
-        ax.set_xticks(
-            range(len(nlabels))
-        )
+        tick_positions = list(range(
+            0, len(nlabels), max(1, (len(nlabels) + 29) // 30)
+        ))
+
+        ax.set_xticks(tick_positions)
 
         ax.set_xticklabels(
-            nlabels,
+            [nlabels[i] for i in tick_positions],
             rotation=45,
             ha="right",
             fontsize=8
@@ -888,10 +892,7 @@ if var_rows:
 
     fig, ax = plt.subplots(
         figsize=(
-            max(
-                6,
-                len(sids) * 0.7
-            ),
+            min(18, max(6, len(sids) * 0.02)),
             4.5
         )
     )
@@ -901,12 +902,14 @@ if var_rows:
         vals
     )
 
-    ax.set_xticks(
-        range(len(sids))
-    )
+    tick_positions = list(range(
+        0, len(sids), max(1, (len(sids) + 29) // 30)
+    ))
+
+    ax.set_xticks(tick_positions)
 
     ax.set_xticklabels(
-        sids,
+        [sids[i] for i in tick_positions],
         rotation=45,
         ha="right",
         fontsize=8
@@ -1528,172 +1531,6 @@ else:
     skip(
         "FIG09",
         "no SNP matrix"
-    )
-
-
-# ============================================================
-# FIG10: PAIRWISE SNP DISTANCE DISTRIBUTION
-# ============================================================
-
-if (
-    has_mat
-    and Path(
-        "${matrix_path}"
-    ).exists()
-    and mat_rows
-    and len(mat_rows) >= 2
-):
-
-    sids = [
-        sid
-        for sid, _
-        in mat_rows
-    ]
-
-    binary = []
-
-    for _, values in mat_rows:
-
-        binary.append([
-            0
-            if value
-            in (
-                "0",
-                ".",
-                ""
-            )
-            else 1
-            for value in values
-        ])
-
-    binary = np.array(
-        binary
-    )
-
-    dists = []
-    pairs = []
-
-    for i in range(
-        len(sids)
-    ):
-
-        for j in range(
-            i + 1,
-            len(sids)
-        ):
-
-            distance = int(
-                np.sum(
-                    binary[i]
-                    != binary[j]
-                )
-            )
-
-            dists.append(
-                distance
-            )
-
-            pairs.append(
-                (
-                    sids[i],
-                    sids[j],
-                    distance
-                )
-            )
-
-    if dists:
-
-        fig, ax = plt.subplots(
-            figsize=(6, 4)
-        )
-
-        ax.hist(
-            dists,
-            bins=min(
-                20,
-                max(
-                    5,
-                    len(
-                        set(dists)
-                    )
-                )
-            ),
-            edgecolor="white"
-        )
-
-        ax.set_xlabel(
-            "Pairwise SNP differences (binary presence)"
-        )
-
-        ax.set_ylabel(
-            "Number of pairs"
-        )
-
-        ax.set_title(
-            "Pairwise SNP-distance distribution (dataset)"
-        )
-
-        fig.tight_layout()
-
-        fig.savefig(
-            "fig10_pairwise_snp_distance.png",
-            dpi=150
-        )
-
-        plt.close()
-
-        with open(
-            "fig10_pairwise_snp_distance.csv",
-            "w",
-            newline=""
-        ) as fh:
-
-            w = csv.writer(fh)
-
-            w.writerow([
-                "sample_a",
-                "sample_b",
-                "snp_differences"
-            ])
-
-            for (
-                sample_a,
-                sample_b,
-                distance
-            ) in pairs:
-
-                w.writerow([
-                    sample_a,
-                    sample_b,
-                    distance
-                ])
-
-        register(
-            "FIG10",
-            "Pairwise SNP-distance distribution",
-            "How many SNP presence differences separate each pair of samples?",
-            "fig10_pairwise_snp_distance.png",
-            "fig10_pairwise_snp_distance.csv",
-            len(sids),
-            "",
-            (
-                "binary presence from full snp_matrix; "
-                "not transmission evidence"
-            )
-        )
-
-    else:
-
-        skip(
-            "FIG10",
-            "could not compute distances"
-        )
-
-else:
-
-    skip(
-        "FIG10",
-        "SNP matrix unavailable or <2 samples"
     )
 
 
