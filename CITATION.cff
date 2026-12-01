@@ -1,13 +1,38 @@
 cff-version: 1.2.0
+message: "If you use Zika-Sentinel in your research, please cite this software."
 title: "Zika-Sentinel"
-message: "If you use this software, please cite it as below."
 type: software
+
+authors:
+  - given-names: "Kizito Ibeojo"
+    family-names: "Sylvester-Ali"
+    affiliation: "Redeemer's University, Nigeria"
+
+version: "1.1.0"
+
 repository-code: "https://github.com/kizito-devbio/Zika-Sentinel"
-abstract: "Nextflow/Docker pipeline for Zika virus genomic surveillance: QC, consensus, variant analysis, alignment, phylogeny, metadata integration, visualization and reporting."
+
+abstract: >-
+  Zika-Sentinel is an open-source computational workflow for Zika
+  virus genomic surveillance, implemented using Nextflow DSL2 and
+  Docker. The workflow integrates sequence quality control,
+  reference-based consensus generation, nucleotide variant analysis,
+  multiple sequence alignment, maximum-likelihood phylogenetic
+  inference, metadata integration, visualization and automated
+  reporting. It supports raw sequencing reads and assembled nucleotide
+  sequences, providing a reproducible framework for viral genomic
+  surveillance and comparative genomic analysis.
+
 keywords:
   - Zika virus
-  - genomic surveillance
+  - Viral genomic surveillance
+  - Computational genomics
+  - Phylogenetics
+  - Genomic epidemiology
+  - Bioinformatics
   - Nextflow
-  - bioinformatics
-version: "1.0.0"
+  - Docker
+  - Reproducible research
+  - Sequence quality control
+
 license: MIT

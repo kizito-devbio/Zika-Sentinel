@@ -1,0 +1,27 @@
+{
+  "title": "Zika-Sentinel: A Reproducible Nextflow Workflow for Viral Genomic Surveillance and Evolutionary Analysis",
+  "upload_type": "software",
+  "version": "1.1.0",
+  "description": "<p>Zika-Sentinel is an open-source computational workflow developed for reproducible genomic surveillance of Zika virus (ZIKV). Implemented using Nextflow DSL2 and Docker, the workflow integrates sequence quality control, reference-based consensus generation, nucleotide variant analysis, multiple sequence alignment, maximum-likelihood phylogenetic inference, metadata integration, visualization and automated reporting.</p><p>The workflow supports raw sequencing reads and assembled nucleotide sequences. Its genome-based analytical pathway was evaluated using a collection of 3,348 publicly available Zika virus nucleotide records retrieved from NCBI. Following length selection, 1,645 of 1,735 records were retained for downstream analysis. The computational benchmark demonstrated workflow execution on workstation-class infrastructure, while retrospective analyses highlighted the importance of sequence provenance, redundancy, orientation and alignment quality when interpreting phylogenetic relationships.</p><p>Zika-Sentinel was developed with research support from the Healthcare Research Grant Initiative (HRGI). The software is distributed under the MIT License to support reproducible research, methodological transparency and accessible viral genomic surveillance.</p>",
+  "creators": [
+    {
+      "name": "Sylvester-Ali, Kizito Ibeojo",
+      "affiliation": "Redeemer's University, Nigeria"
+    }
+  ],
+  "access_right": "open",
+  "license": "MIT",
+  "keywords": [
+    "Zika virus",
+    "Viral genomic surveillance",
+    "Computational genomics",
+    "Genomic epidemiology",
+    "Phylogenetics",
+    "Bioinformatics",
+    "Nextflow",
+    "Docker",
+    "Reproducible research",
+    "Sequence quality control"
+  ],
+  "language": "eng"
+}
